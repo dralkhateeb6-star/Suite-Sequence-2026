@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Suite Sequence</title>
+<style>:root{--navy:#1f2a44;--cream:#fbf8f1;--red:#d64545;--green:#2e8b57;--blue:#2f6db5;--gold:#c9a227;--purple:#8a5cc2;--line:#d9dcea;--mut:#667}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:#1d2233;font-family:Tahoma,"Segoe UI","DejaVu Sans",Arial,sans-serif;font-size:15px;line-height:1.5}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:460px;margin:0 auto;padding:12px 12px 90px}
+.hero{background:var(--navy);color:#fff;border-radius:16px;text-align:center;padding:16px 12px;margin-bottom:12px}
+.hero .su{font-size:22px;letter-spacing:10px;direction:ltr}.hero .su .r{color:#e2574c}
+.hero h1{margin:2px 0;font-size:26px;letter-spacing:3px;direction:ltr}
+.hero p{margin:0;color:#d5daea;font-size:13px}
+.panel{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(31,42,68,.15);margin-bottom:10px}
+.panel h3{margin:0 0 6px;font-size:14px;color:var(--navy)}
+.seg{display:flex;gap:8px;margin-bottom:10px}
+.seg button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--navy)}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=text]{width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;margin-bottom:6px;background:#fff}
+.btn{display:block;width:100%;padding:12px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;margin-top:8px}
+.btn.big{padding:15px;font-size:17px}
+.btn.green{background:var(--green)}.btn.red{background:#e2574c}.btn.gold{background:var(--gold)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.note{background:#eef0f6;border-radius:10px;padding:8px 10px;font-size:13px;color:#334;margin:6px 0}
+.pass{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;max-width:460px;margin:0 auto}
+.pass .k{font-size:54px}.pass h1{margin:6px 0 0;font-size:20px;color:var(--mut);font-weight:400}.pass h2{margin:0 0 10px;font-size:34px;color:var(--navy)}
+.pass .btn{max-width:320px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.top b{font-size:17px;color:var(--navy)}.top .rd{font-size:12px;color:var(--mut)}
+.top button{border:0;background:#e9edf7;border-radius:10px;padding:6px 12px;color:var(--navy);font-weight:700}
+.win{border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:8px;text-align:center;font-weight:700}
+.win.open{background:#fff4cf;color:#7a5d00;border:2px solid var(--gold)}.win.shut{background:#eef0f6;color:#556}
+.sec{margin-bottom:10px}.sec>h4{margin:0 0 5px;font-size:13px;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.sec>h4 small{color:var(--mut);font-weight:400}
+.opps{display:flex;gap:8px}.opp{flex:1;background:#fff;border-radius:12px;padding:7px 9px;box-shadow:0 1px 3px rgba(31,42,68,.15);font-size:12px}
+.opp b{display:block;font-size:14px;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:6px;background:#e5e8f2;border-radius:4px;margin:4px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.opp span{color:var(--mut)}
+.card{width:46px;height:64px;border-radius:8px;background:#fff;border:1.5px solid #c8cde0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;line-height:1.05;direction:ltr;box-shadow:0 1px 2px rgba(0,0,0,.12);user-select:none}
+.card b{font-size:19px}.card.red{color:var(--red)}
+.card.can{outline:3px solid var(--green)}.card.new{background:#fffbe6}
+.card.sel{transform:translateY(-8px);outline:3px solid #e2574c}
+.card.mini{width:30px;height:42px;font-size:13px;border-radius:6px}.card.mini b{font-size:13px}
+.hand{display:flex;flex-wrap:wrap;gap:7px}
+.tree{display:flex;gap:3px;direction:ltr;margin-bottom:4px}
+.slot{flex:1;min-width:0;height:44px;border-radius:5px;background:#fff;border:1px solid #c8cde0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1}
+.slot b{font-size:12px}.slot.red{color:var(--red)}
+.slot.e{background:transparent;border:1px dashed #b9bfd6;color:#99a}.slot.e.next{border:2px dashed var(--green);color:var(--green);font-weight:700}
+.slot.j{background:#fff4cf;border-color:var(--gold);color:#9a7500;font-size:16px}
+.slot.ghost{background:#f3f4f9;border-style:dashed;opacity:.85}
+.fam{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:20px;padding:2px 12px;font-size:13px}
+.fam .red{color:#ff8a80}
+.hint{font-size:13px;color:#334;margin:2px 0 6px}
+.actions{position:fixed;left:0;right:0;bottom:0;background:rgba(251,248,241,.96);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.actions .in{max-width:460px;margin:0 auto;display:flex;gap:8px}
+.actions .btn{margin:0;flex:1;padding:12px 6px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(20,26,45,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--cream);width:100%;max-width:460px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 8px;color:var(--navy)}
+.ab{background:#fff;border-radius:12px;padding:9px 11px;margin-bottom:8px;border-inline-start:5px solid var(--c);box-shadow:0 1px 3px rgba(31,42,68,.12)}
+.ab .t{display:flex;justify-content:space-between;align-items:center}.ab .nm{font-weight:700;color:var(--navy)}
+.ab .u{background:#eef0f6;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700}
+.ab p{margin:3px 0 6px;font-size:12.5px;color:#445}
+.ab .why{font-size:12px;color:#a33}.ab .btn{margin-top:4px;padding:9px;font-size:14px}
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.ch{padding:9px 13px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--navy)}
+.ch.on{background:var(--navy);color:#fff;border-color:var(--navy)}.ch:disabled{opacity:.35}
+.ch.red{color:var(--red)}.ch.on.red{color:#ff9d94}
+.toast{position:fixed;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;max-width:436px;margin:0 auto;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;z-index:40;text-align:center;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.logrow{font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line)}.logrow small{color:var(--mut)}
+.gsuit{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}.gsuit .sn{width:54px;font-size:13px;font-weight:700}
+.over h2{text-align:center;font-size:26px;margin:10px 0}.over .pl{margin-bottom:10px}
+.over .pl.w{border:3px solid var(--gold);border-radius:14px;padding:6px;background:#fff9e0}
+.rules p{margin:5px 0;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.win{border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+</style></head><body><div id="app"></div>
+<script>'use strict';
+'use strict';
+(function (root) {
+  const SUITS = ['S', 'H', 'D', 'C'];
+  const SYM = { S: '♠', H: '♥', D: '♦', C: '♣' };
+  const SNAME = {
+    ar: { S: 'بستوني', H: 'قلب', D: 'ديناري', C: 'سباتي' },
+    en: { S: 'Spades', H: 'Hearts', D: 'Diamonds', C: 'Clubs' }
+  };
+  const RL = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const ORDER = { S: 0, H: 1, D: 2, C: 3 };
+  let RND = Math.random;
+  const setRng = f => { RND = f; };
+
+  const NM = {
+    ar: { recall: 'استرجاع من الأرض', purchase: 'الشراء المعلن', wild: 'جوكر الفجوة', disrupt: 'تخريب الشجرة', pivot: 'تبديل العائلة', raid: 'الغارة العشوائية', oppdraw: 'السحب من الخصم' },
+    en: { recall: 'Ground Recall', purchase: 'Declared Purchase', wild: 'Wildcard Builder', disrupt: 'Tree Disruption', pivot: 'Family Pivot', raid: 'Random Hand Raid', oppdraw: 'Opponent Draw' }
+  };
+
+  const label = c => '⁦' + RL[c.r] + SYM[c.s] + '⁩';
+  const MSG = {
+    ar: {
+      start: () => 'بدأت اللعبة',
+      reshuffle: () => 'نفدت الكومة: خُلطت أوراق الأرض في كومة جديدة',
+      win: n => n + ' أكمل شجرته وفاز!',
+      noBuild: () => 'لا يمكنك البناء الآن',
+      needTwo: () => 'تحتاج الورقة 2 من عائلتك لتبدأ',
+      noNext: () => 'ليست لديك الورقة التالية',
+      opened: (n, k) => n + ' بدأ البناء (' + k + ' أوراق)',
+      built: n => n + ' بنى ورقة',
+      drewNew: k => 'سُحبت لك ' + (k === 1 ? 'ورقة جديدة' : k + ' أوراق جديدة'),
+      cantUse: nm => 'لا يمكن استخدام ' + nm + ' الآن',
+      noUses: nm => 'نفدت استخدامات ' + nm,
+      recalled: n => n + ' استخدم استرجاع من الأرض وبنى ورقة من الأرض',
+      pickOpp: () => 'اختر خصمًا',
+      purchaseHit: (n, c, o) => n + ' طلب ' + c + ' من ' + o + ': نجح الطلب',
+      purchaseMiss: (n, c, o) => n + ' طلب ' + c + ' من ' + o + ': لم تكن معه',
+      purchaseHitMsg: c => 'نجح! حصلت على ' + c,
+      purchaseMissMsg: () => 'لم تكن معه، وضاع الاستخدام',
+      wildNeedStart: () => 'ابدأ البناء أولًا',
+      wildKing: () => 'لا يحل الجوكر محل الملك',
+      wildNeed: c => 'تحتاج ' + c + ' في يدك لتبني بعد الجوكر',
+      builtAlready: () => 'استخدمت البناء في هذا الدور',
+      wildUsed: n => n + ' استخدم جوكر الفجوة',
+      noRemovable: () => 'شجرة هذا الخصم لا تحوي ورقة يمكن إزالتها',
+      disruptJoker: (n, o) => n + ' ضرب شجرة ' + o + ': أُبطل أثر الجوكر وعادت الخانة فارغة',
+      disruptJokerMsg: o => 'أُبطل أثر الجوكر عند ' + o,
+      disrupt: (n, o, c) => n + ' ضرب شجرة ' + o + ': أُزيلت ' + c + ' إلى الأرض',
+      disruptMsg: c => 'أُزيلت ' + c + ' إلى الأرض',
+      notSetAside: () => 'هذا الهاص ليس فائضًا',
+      pivoted: n => n + ' بدّل عائلته',
+      raidLocked: () => 'الغارة غير متاحة الآن',
+      raidEmpty: (n, o) => n + ' نفّذ غارة على ' + o + ': يده فارغة',
+      raidEmptyMsg: () => 'يده فارغة، لم يحدث شيء',
+      raid: (n, o) => n + ' نفّذ غارة على ' + o + ' وسحب ورقة عشوائية',
+      raidMsg: c => 'سحبت ' + c + '. تخلص الآن من ورقة',
+      noPending: () => 'لا يوجد تخلص معلّق',
+      notInHand: () => 'الورقة ليست في يدك',
+      finishPending: () => 'أكمل التخلص المعلّق أولًا',
+      notDiscard: () => 'ليس وقت التخلص',
+      pickN: k => 'اختر ' + k + ' من الأوراق',
+      badPick: () => 'اختيار غير صحيح',
+      oppDraw: (n, o) => n + ' سحب ورقة عشوائية من ' + o + ' بدل الكومة',
+      oppDrawMsg: c => 'سحبت ' + c + ' من يد الخصم',
+      oppDrawNo: () => 'السحب من الخصم غير متاح الآن',
+      oppEmpty: () => 'يد هذا الخصم فارغة',
+      notDrawPhase: () => 'ليس وقت السحب'
+    },
+    en: {
+      start: () => 'Game started',
+      reshuffle: () => 'Draw pile empty: the Ground was shuffled into a new draw pile',
+      win: n => n + ' completed the tree and wins!',
+      noBuild: () => 'You cannot build now',
+      needTwo: () => 'You need the 2 of your family to start',
+      noNext: () => 'You do not hold the next card',
+      opened: (n, k) => n + ' started building (' + k + ' cards)',
+      built: n => n + ' built a card',
+      drewNew: k => k === 1 ? 'You drew 1 new card' : 'You drew ' + k + ' new cards',
+      cantUse: nm => 'You cannot use ' + nm + ' now',
+      noUses: nm => nm + ': no uses left',
+      recalled: n => n + ' used Ground Recall and built a card from the Ground',
+      pickOpp: () => 'Pick an opponent',
+      purchaseHit: (n, c, o) => n + ' asked ' + o + ' for ' + c + ': hit',
+      purchaseMiss: (n, c, o) => n + ' asked ' + o + ' for ' + c + ': miss',
+      purchaseHitMsg: c => 'Hit! You got ' + c,
+      purchaseMissMsg: () => 'They did not hold it, and the use is lost',
+      wildNeedStart: () => 'Start building first',
+      wildKing: () => 'The Joker cannot replace the King',
+      wildNeed: c => 'You need ' + c + ' in hand to build after the Joker',
+      builtAlready: () => 'You already used your build this turn',
+      wildUsed: n => n + ' used Wildcard Builder',
+      noRemovable: () => 'This tree has no card that can be removed',
+      disruptJoker: (n, o) => n + ' hit ' + o + "'s tree: the Joker's effect was cancelled and the slot is empty again",
+      disruptJokerMsg: o => "Cancelled the Joker's effect on " + o,
+      disrupt: (n, o, c) => n + ' hit ' + o + "'s tree: " + c + ' went to the Ground',
+      disruptMsg: c => c + ' went to the Ground',
+      notSetAside: () => 'That Ace is not set aside',
+      pivoted: n => n + ' changed family',
+      raidLocked: () => 'The Raid is not available now',
+      raidEmpty: (n, o) => n + ' raided ' + o + ': empty hand',
+      raidEmptyMsg: () => 'Their hand is empty, nothing happened',
+      raid: (n, o) => n + ' raided ' + o + ' and took a random card',
+      raidMsg: c => 'You took ' + c + '. Now discard a card',
+      noPending: () => 'No pending discard',
+      notInHand: () => 'That card is not in your hand',
+      finishPending: () => 'Finish the pending discard first',
+      notDiscard: () => 'It is not the discard step',
+      pickN: k => 'Pick ' + k + ' card(s)',
+      badPick: () => 'Invalid choice',
+      oppDraw: (n, o) => n + ' drew a random card from ' + o + ' instead of the pile',
+      oppDrawMsg: c => 'You took ' + c + " from the opponent's hand",
+      oppDrawNo: () => 'Opponent Draw is not available now',
+      oppEmpty: () => "That opponent's hand is empty",
+      notDrawPhase: () => 'It is not the draw step'
+    }
+  };
+  const M = (g, k, ...a) => MSG[g.lang || 'ar'][k](...a);
+  const nm = (g, k) => NM[g.lang || 'ar'][k];
+
+  const has = (h, r, s) => h.some(c => c.r === r && c.s === s);
+  function take(h, r, s) {
+    const i = h.findIndex(c => c.r === r && c.s === s);
+    if (i < 0) return false;
+    h.splice(i, 1);
+    return true;
+  }
+  const sortHand = p => p.hand.sort((a, b) => ORDER[a.s] - ORDER[b.s] || a.r - b.r);
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(RND() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const ok = msg => ({ ok: true, msg: msg || '' });
+  const fail = msg => ({ ok: false, msg });
+  const cur = g => g.players[g.turn];
+  const windowOpen = g => g.round % g.K === 0;
+  const roundsToWindow = g => (g.round % g.K === 0 ? 0 : g.K - (g.round % g.K));
+  function say(g, t) {
+    g.log.push({ round: g.round, t });
+    if (g.log.length > 120) g.log.shift();
+  }
+
+  function newGame(names, lang) {
+    const n = names.length;
+    const H = n === 2 ? 4 : 3;
+    const K = n === 2 ? 5 : n === 3 ? 4 : 3;
+    const aces = shuffle(SUITS.slice());
+    const draw = [];
+    for (const s of SUITS) for (let r = 2; r <= 13; r++) draw.push({ r, s });
+    shuffle(draw);
+    const players = names.map((name, i) => ({
+      name, ace: aces[i], hand: [], tree: [],
+      jokers: { recall: 4, purchase: 2, wild: 1, disrupt: 1, pivot: n < 4 ? 1 : 0 }
+    }));
+    for (const p of players) { for (let k = 0; k < H; k++) p.hand.push(draw.pop()); sortHand(p); }
+    const g = { lang: lang === 'en' ? 'en' : 'ar', n, H, K, round: 1, turn: 0, phase: 'pass', draw, ground: [], setAside: aces.slice(n), players, ti: null, log: [], winner: null };
+    say(g, M(g, 'start'));
+    return g;
+  }
+
+  function drawCard(g) {
+    if (g.draw.length === 0 && g.ground.length > 0) {
+      g.draw = shuffle(g.ground.splice(0));
+      say(g, M(g, 'reshuffle'));
+    }
+    return g.draw.pop() || null;
+  }
+
+  function refill(g, k) {
+    const p = cur(g);
+    let n = 0;
+    for (let i = 0; i < k; i++) {
+      const c = drawCard(g);
+      if (!c) break;
+      p.hand.push(c); g.ti.drawn = c; n++;
+    }
+    sortHand(p);
+    return n;
+  }
+
+  function oppDrawAvailable(g) {
+    const p = cur(g);
+    return windowOpen(g) && p.jokers.purchase === 0 && g.players.some((o, i) => i !== g.turn && o.hand.length > 0);
+  }
+  function pileDraw(g) {
+    const p = cur(g);
+    const c = drawCard(g);
+    if (c) { p.hand.push(c); g.ti.drawn = c; sortHand(p); }
+    g.phase = 'build';
+  }
+  function startTurn(g) {
+    g.ti = { built: 0, buildDone: false, joker: null, recallTaken: 0, raidUsed: false, pending: null, drawn: null, need: 0 };
+    if (oppDrawAvailable(g)) { g.phase = 'predraw'; return; }
+    pileDraw(g);
+  }
+  function drawFromPile(g) {
+    if (g.phase !== 'predraw') return fail(M(g, 'notDrawPhase'));
+    pileDraw(g);
+    return ok();
+  }
+  function drawFromOpp(g, oi) {
+    if (g.phase !== 'predraw') return fail(M(g, 'notDrawPhase'));
+    if (!oppDrawAvailable(g)) return fail(M(g, 'oppDrawNo'));
+    const p = cur(g), opp = g.players[oi];
+    if (!opp || oi === g.turn) return fail(M(g, 'pickOpp'));
+    if (opp.hand.length === 0) return fail(M(g, 'oppEmpty'));
+    const c = opp.hand.splice(Math.floor(RND() * opp.hand.length), 1)[0];
+    p.hand.push(c); sortHand(p);
+    g.ti.drawn = c;
+    g.ti.joker = 'oppdraw';
+    const nc = drawCard(g);
+    if (nc) { opp.hand.push(nc); sortHand(opp); }
+    say(g, M(g, 'oppDraw', p.name, opp.name));
+    g.phase = 'build';
+    return ok(M(g, 'oppDrawMsg', label(c)));
+  }
+
+  function checkWin(g) {
+    const p = cur(g);
+    if (p.tree.length >= 13) {
+      g.phase = 'over';
+      g.winner = g.turn;
+      say(g, M(g, 'win', p.name));
+    }
+  }
+
+  function buildInfo(g) {
+    const p = cur(g);
+    if (p.tree.length === 0) {
+      const run = [];
+      let r = 2;
+      while (r <= 13 && has(p.hand, r, p.ace)) { run.push(r); r++; }
+      return { type: 'open', need: { r: 2, s: p.ace }, run };
+    }
+    const need = { r: p.tree.length + 1, s: p.ace };
+    return { type: 'next', need, can: has(p.hand, need.r, need.s) };
+  }
+
+  function build(g) {
+    if (g.phase !== 'build' || g.ti.pending) return fail(M(g, 'noBuild'));
+    const p = cur(g);
+    let removed = 0;
+    if (p.tree.length === 0) {
+      const got = [];
+      let r = 2;
+      while (r <= 13 && take(p.hand, r, p.ace)) { got.push(r); r++; }
+      if (!got.length) return fail(M(g, 'needTwo'));
+      p.tree.push({ r: 1, s: p.ace });
+      for (const x of got) p.tree.push({ r: x, s: p.ace });
+      g.ti.built += got.length;
+      removed = got.length;
+      say(g, M(g, 'opened', p.name, got.length + 1));
+    } else {
+      const r = p.tree.length + 1;
+      if (!take(p.hand, r, p.ace)) return fail(M(g, 'noNext'));
+      p.tree.push({ r, s: p.ace });
+      g.ti.built++;
+      removed = 1;
+      say(g, M(g, 'built', p.name));
+    }
+    g.ti.buildDone = true;
+    checkWin(g);
+    if (g.phase === 'over') return ok();
+    const k = refill(g, removed);
+    return k ? ok(M(g, 'drewNew', k)) : ok();
+  }
+
+  const jokerReady = g => g.phase === 'build' && windowOpen(g) && !g.ti.pending;
+
+  function recallNeed(g) {
+    const p = cur(g);
+    return { r: p.tree.length === 0 ? 2 : p.tree.length + 1, s: p.ace };
+  }
+  function recallCanTake(g) {
+    const p = cur(g), ti = g.ti;
+    if (!jokerReady(g)) return false;
+    if (ti.joker && !(ti.joker === 'recall' && ti.recallTaken < 2)) return false;
+    if (p.jokers.recall <= 0) return false;
+    const n = recallNeed(g);
+    return g.ground.some(c => c.r === n.r && c.s === n.s);
+  }
+  function recallTake(g) {
+    if (!recallCanTake(g)) return fail(M(g, 'cantUse', nm(g, 'recall')));
+    const p = cur(g), ti = g.ti, n = recallNeed(g);
+    take(g.ground, n.r, n.s);
+    if (p.tree.length === 0) p.tree.push({ r: 1, s: p.ace });
+    p.tree.push({ r: n.r, s: n.s });
+    p.jokers.recall--;
+    ti.joker = 'recall';
+    ti.recallTaken++;
+    say(g, M(g, 'recalled', p.name));
+    checkWin(g);
+    return ok();
+  }
+
+  function purchase(g, oi, r, s) {
+    const p = cur(g), ti = g.ti;
+    if (!jokerReady(g) || ti.joker) return fail(M(g, 'cantUse', nm(g, 'purchase')));
+    if (p.jokers.purchase <= 0) return fail(M(g, 'noUses', nm(g, 'purchase')));
+    if (oi === g.turn || !g.players[oi]) return fail(M(g, 'pickOpp'));
+    const opp = g.players[oi];
+    p.jokers.purchase--;
+    ti.joker = 'purchase';
+    const c = { r, s };
+    if (take(opp.hand, r, s)) {
+      p.hand.push(c); sortHand(p);
+      const nc = drawCard(g);
+      if (nc) { opp.hand.push(nc); sortHand(opp); }
+      say(g, M(g, 'purchaseHit', p.name, label(c), opp.name));
+      return { ok: true, hit: true, msg: M(g, 'purchaseHitMsg', label(c)) };
+    }
+    say(g, M(g, 'purchaseMiss', p.name, label(c), opp.name));
+    return { ok: true, hit: false, msg: M(g, 'purchaseMissMsg') };
+  }
+
+  function wildInfo(g) {
+    const p = cur(g);
+    if (p.tree.length < 1) return { can: false, why: M(g, 'wildNeedStart') };
+    const r = p.tree.length + 1;
+    if (r > 12) return { can: false, why: M(g, 'wildKing') };
+    if (!has(p.hand, r + 1, p.ace)) return { can: false, why: M(g, 'wildNeed', label({ r: r + 1, s: p.ace })) };
+    return { can: true, r };
+  }
+  function wildcard(g) {
+    const p = cur(g), ti = g.ti;
+    if (!jokerReady(g) || ti.joker) return fail(M(g, 'cantUse', nm(g, 'wild')));
+    if (ti.buildDone) return fail(M(g, 'builtAlready'));
+    if (p.jokers.wild <= 0) return fail(M(g, 'noUses', nm(g, 'wild')));
+    const w = wildInfo(g);
+    if (!w.can) return fail(w.why);
+    take(p.hand, w.r + 1, p.ace);
+    p.tree.push({ r: w.r, j: true });
+    p.tree.push({ r: w.r + 1, s: p.ace });
+    p.jokers.wild--;
+    ti.joker = 'wild';
+    ti.built++;
+    ti.buildDone = true;
+    say(g, M(g, 'wildUsed', p.name));
+    checkWin(g);
+    if (g.phase === 'over') return ok();
+    const k = refill(g, 1);
+    return k ? ok(M(g, 'drewNew', k)) : ok();
+  }
+
+  function disrupt(g, oi) {
+    const p = cur(g), ti = g.ti;
+    if (!jokerReady(g) || ti.joker) return fail(M(g, 'cantUse', nm(g, 'disrupt')));
+    if (p.jokers.disrupt <= 0) return fail(M(g, 'noUses', nm(g, 'disrupt')));
+    const opp = g.players[oi];
+    if (!opp || oi === g.turn) return fail(M(g, 'pickOpp'));
+    if (opp.tree.length < 2) return fail(M(g, 'noRemovable'));
+    const last = opp.tree.pop();
+    p.jokers.disrupt--;
+    ti.joker = 'disrupt';
+    if (last.j) {
+      say(g, M(g, 'disruptJoker', p.name, opp.name));
+      return ok(M(g, 'disruptJokerMsg', opp.name));
+    }
+    g.ground.push(last);
+    say(g, M(g, 'disrupt', p.name, opp.name, label(last)));
+    return ok(M(g, 'disruptMsg', label(last)));
+  }
+
+  function pivot(g, suit) {
+    const p = cur(g), ti = g.ti;
+    if (!jokerReady(g) || ti.joker) return fail(M(g, 'cantUse', nm(g, 'pivot')));
+    if (p.jokers.pivot <= 0) return fail(M(g, 'noUses', nm(g, 'pivot')));
+    if (!g.setAside.includes(suit)) return fail(M(g, 'notSetAside'));
+    for (const e of p.tree) if (!e.j && e.r > 1) g.ground.push({ r: e.r, s: e.s });
+    p.tree = [];
+    g.setAside = g.setAside.filter(x => x !== suit);
+    g.setAside.push(p.ace);
+    p.ace = suit;
+    p.jokers.pivot--;
+    ti.joker = 'pivot';
+    say(g, M(g, 'pivoted', p.name));
+    return ok();
+  }
+
+  function raid(g, oi) {
+    const p = cur(g), ti = g.ti;
+    if (!jokerReady(g) || ti.raidUsed || ti.joker) return fail(M(g, 'raidLocked'));
+    const opp = g.players[oi];
+    if (!opp || oi === g.turn) return fail(M(g, 'pickOpp'));
+    ti.raidUsed = true;
+    ti.joker = 'raid';
+    if (opp.hand.length === 0) {
+      say(g, M(g, 'raidEmpty', p.name, opp.name));
+      return { ok: true, empty: true, msg: M(g, 'raidEmptyMsg') };
+    }
+    const i = Math.floor(RND() * opp.hand.length);
+    const c = opp.hand.splice(i, 1)[0];
+    p.hand.push(c); sortHand(p);
+    ti.pending = c;
+    const nc = drawCard(g);
+    if (nc) { opp.hand.push(nc); sortHand(opp); }
+    say(g, M(g, 'raid', p.name, opp.name));
+    return { ok: true, card: c, msg: M(g, 'raidMsg', label(c)) };
+  }
+  function raidDiscard(g, r, s) {
+    if (!g.ti.pending) return fail(M(g, 'noPending'));
+    const p = cur(g);
+    if (!take(p.hand, r, s)) return fail(M(g, 'notInHand'));
+    g.ground.push({ r, s });
+    g.ti.pending = null;
+    return ok();
+  }
+
+  function discardNeed(g) {
+    const p = cur(g);
+    return Math.max(0, p.hand.length - g.H);
+  }
+  function toDiscard(g) {
+    if (g.phase !== 'build' || g.ti.pending) return fail(M(g, 'finishPending'));
+    g.ti.need = discardNeed(g);
+    g.phase = 'discard';
+    if (g.ti.need === 0) finishTurn(g);
+    return ok();
+  }
+  function discard(g, cards) {
+    if (g.phase !== 'discard') return fail(M(g, 'notDiscard'));
+    const p = cur(g);
+    if (cards.length !== g.ti.need) return fail(M(g, 'pickN', g.ti.need));
+    const seen = new Set();
+    for (const c of cards) {
+      const k = c.r + c.s;
+      if (seen.has(k) || !has(p.hand, c.r, c.s)) return fail(M(g, 'badPick'));
+      seen.add(k);
+    }
+    for (const c of cards) { take(p.hand, c.r, c.s); g.ground.push({ r: c.r, s: c.s }); }
+    finishTurn(g);
+    return ok();
+  }
+  function finishTurn(g) {
+    const p = cur(g);
+    g.turn++;
+    if (g.turn >= g.n) { g.turn = 0; g.round++; }
+    g.phase = 'pass';
+    g.ti = null;
+  }
+
+
+  /* ---------- unified command executor (local play and online host) ---------- */
+  const isInt = x => Number.isInteger(x);
+  function exec(g, op, a) {
+    a = a || {};
+    switch (op) {
+      case 'ready': if (g.phase !== 'pass') return fail('?'); startTurn(g); return ok();
+      case 'pile': return drawFromPile(g);
+      case 'oppdraw': return drawFromOpp(g, a.oi);
+      case 'build': return build(g);
+      case 'recall': return recallTake(g);
+      case 'wild': return wildcard(g);
+      case 'purchase':
+        if (!isInt(a.oi) || !isInt(a.r) || a.r < 2 || a.r > 13 || !SUITS.includes(a.s)) return fail(M(g, 'badPick'));
+        return purchase(g, a.oi, a.r, a.s);
+      case 'disrupt': return disrupt(g, a.oi);
+      case 'pivot': return pivot(g, a.s);
+      case 'raid': return raid(g, a.oi);
+      case 'raiddiscard': return raidDiscard(g, a.r, a.s);
+      case 'todiscard': return toDiscard(g);
+      case 'discard':
+        if (!Array.isArray(a.cards)) return fail(M(g, 'badPick'));
+        return discard(g, a.cards.map(c => ({ r: c && c.r, s: c && c.s })));
+      default: return fail('?');
+    }
+  }
+
+  /* ---------- computer opponent ---------- */
+  function cardValue(g, p, c) {
+    if (c.s === p.ace) {
+      const need = p.tree.length === 0 ? 2 : p.tree.length + 1;
+      return c.r >= need ? 100 - (c.r - need) * 4 : 0;
+    }
+    if (p.tree.length === 0 && p.jokers.pivot > 0 && g.setAside.includes(c.s)) return c.r === 2 ? 45 : 8;
+    return 1 + RND();
+  }
+  function worstCards(g, p, k, skip) {
+    return p.hand.slice().sort((a, b) => cardValue(g, p, a) - cardValue(g, p, b)).slice(0, k);
+  }
+  function leaderOf(g, seat, needHand) {
+    let best = -1;
+    g.players.forEach((o, i) => {
+      if (i === seat || (needHand && o.hand.length === 0)) return;
+      if (best < 0 || o.tree.length > g.players[best].tree.length) best = i;
+    });
+    return best;
+  }
+  function botTurn(g) {
+    const seat = g.turn, I = (op, a) => exec(g, op, a), p = g.players[seat];
+    if (g.phase === 'predraw') {
+      const t = leaderOf(g, seat, true);
+      if (t >= 0 && RND() < 0.5) I('oppdraw', { oi: t }); else I('pile');
+    }
+    if (g.phase !== 'build') return;
+    if (windowOpen(g)) {
+      let n = 0;
+      while (n++ < 3 && recallCanTake(g)) { I('recall'); if (g.phase === 'over') return; }
+      if (!g.ti.joker && p.jokers.wild > 0 && !g.ti.buildDone && wildInfo(g).can) { I('wild'); if (g.phase === 'over') return; }
+      if (!g.ti.joker && p.jokers.pivot > 0 && p.tree.length === 0 && !has(p.hand, 2, p.ace)) {
+        const s = g.setAside.find(x => has(p.hand, 2, x));
+        if (s) I('pivot', { s });
+      }
+      if (!g.ti.joker) {
+        const lead = leaderOf(g, seat, false);
+        if (lead >= 0 && p.jokers.disrupt > 0 && g.players[lead].tree.length >= 4 && RND() < 0.7) I('disrupt', { oi: lead });
+      }
+      if (!g.ti.joker && p.jokers.purchase > 0) {
+        const t = leaderOf(g, seat, true);
+        if (t >= 0 && RND() < 0.8) {
+          const o = g.players[t], r = Math.min(13, Math.max(2, o.tree.length + 1));
+          const suits = SUITS.filter(x => x !== p.ace);
+          I('purchase', { oi: t, r, s: suits[Math.floor(RND() * suits.length)] });
+        }
+      } else if (!g.ti.joker && p.jokers.purchase === 0) {
+        const t = leaderOf(g, seat, true);
+        if (t >= 0 && RND() < 0.5) I('raid', { oi: t });
+      }
+      if (g.ti.pending) { const w = worstCards(g, p, 1)[0]; I('raiddiscard', { r: w.r, s: w.s }); }
+    }
+    let guard = 0;
+    while (g.phase === 'build' && !g.ti.pending && guard++ < 20) {
+      const bi = buildInfo(g);
+      if (!(bi.type === 'open' ? bi.run.length > 0 : bi.can)) break;
+      I('build');
+    }
+    if (g.phase !== 'build') return;
+    I('todiscard');
+    if (g.phase === 'discard') I('discard', { cards: worstCards(g, p, g.ti.need) });
+  }
+  function runBots(g) {
+    let n = 0;
+    while (g.bots && g.phase === 'pass' && g.bots.includes(g.turn) && n++ < 40) {
+      exec(g, 'ready');
+      botTurn(g);
+    }
+    if (g.bots && g.phase === 'pass' && !g.bots.includes(g.turn)) exec(g, 'ready');
+  }
+
+  /* ---------- per-player view: only what that player may see ---------- */
+  function view(g, me) {
+    const over = g.phase === 'over';
+    const active = me === g.turn && g.phase !== 'pass' && !over;
+    const players = g.players.map((p, i) => {
+      if (i === me) return JSON.parse(JSON.stringify(p));
+      const tot = Object.values(p.jokers).reduce((x, y) => x + y, 0);
+      return {
+        name: p.name,
+        ace: over ? p.ace : null,
+        hand: new Array(p.hand.length).fill(0),
+        tree: over ? JSON.parse(JSON.stringify(p.tree)) : new Array(p.tree.length).fill(0),
+        jokers: { t: tot }
+      };
+    });
+    return {
+      lang: g.lang, n: g.n, H: g.H, K: g.K, round: g.round, turn: g.turn, phase: g.phase, me,
+      winner: g.winner, draw: new Array(g.draw.length).fill(0), ground: JSON.parse(JSON.stringify(g.ground)),
+      setAside: active ? g.setAside.slice() : [], players,
+      ti: active ? JSON.parse(JSON.stringify(g.ti)) : null,
+      log: g.log.slice(-60)
+    };
+  }
+
+  /* ---------- Room: the host's authority over an online game ---------- */
+  function Room(lang) { this.lang = lang === 'en' ? 'en' : 'ar'; this.seats = []; this.g = null; }
+  Room.prototype.names = function () { return this.seats.map(s => s.name); };
+  Room.prototype.join = function (id, name, tok) {
+    name = String(name || '').trim().slice(0, 14) || 'Player';
+    tok = String(tok || '').slice(0, 40);
+    if (this.g) {
+      const s = this.seats.findIndex(x => x.name === name && (x.tok || '') === tok);
+      if (s < 0) return -1;
+      this.seats[s].id = id; this.seats[s].on = true;
+      return s;
+    }
+    if (this.seats.length >= 4) return -1;
+    let nm = name, k = 2;
+    while (this.seats.some(x => x.name === nm)) nm = name + ' ' + (k++);
+    this.seats.push({ id, name: nm, on: true, tok });
+    return this.seats.length - 1;
+  };
+  Room.prototype.save = function () {
+    return JSON.parse(JSON.stringify({ lang: this.lang, seats: this.seats.map(s => ({ name: s.name, tok: s.tok || '' })), g: this.g }));
+  };
+  Room.restore = function (d) {
+    const r = new Room(d.lang);
+    r.seats = d.seats.map(s => ({ id: null, name: s.name, tok: s.tok, on: false }));
+    r.g = d.g;
+    return r;
+  };
+  Room.prototype.seatOf = function (id) { return this.seats.findIndex(s => s.id === id); };
+  Room.prototype.leave = function (id) {
+    const i = this.seatOf(id);
+    if (i < 0) return;
+    if (!this.g) this.seats.splice(i, 1); else this.seats[i].on = false;
+  };
+  Room.prototype.start = function () {
+    if (this.g || this.seats.length < 2) return false;
+    this.g = newGame(this.names(), this.lang);
+    startTurn(this.g);
+    return true;
+  };
+  Room.prototype.intent = function (seat, op, a) {
+    const g = this.g;
+    if (!g || g.phase === 'over') return fail('?');
+    if (seat !== g.turn) return fail(this.lang === 'en' ? 'It is not your turn' : 'ليس دورك');
+    if (op === 'ready') return fail('?');
+    const r = exec(g, op, a);
+    if (g.phase === 'pass') startTurn(g);
+    return r;
+  };
+  Room.prototype.view = function (seat) { return this.g ? view(this.g, seat) : null; };
+
+  const api = {
+    SUITS, SYM, SNAME, NM, RL, label, has, setRng, newGame, startTurn, drawFromPile, drawFromOpp, oppDrawAvailable, build, buildInfo,
+    recallCanTake, recallNeed, recallTake, purchase, wildInfo, wildcard, disrupt, pivot, raid, raidDiscard, toDiscard, discard,
+    discardNeed, windowOpen, roundsToWindow, cur, jokerReady, shuffle, exec, view, Room, botTurn, runBots
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.SS = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+(function () {
+  'use strict';
+  const S = window.SS;
+  const app = document.getElementById('app');
+  const SAVE = 'suite_sequence_save_v2';
+  const LANGK = 'suite_sequence_lang';
+  let G = null;
+  const UI = { modal: null, sel: [], toast: '', hold: false, n: 2, names: ['', '', '', ''], tt: null, lang: 'ar', predraw: null , mode: 'local', myName: '', codeIn: '', nb: 1, recent: [] };
+  try { const l = localStorage.getItem(LANGK); if (l === 'en' || l === 'ar') UI.lang = l; } catch (e) {}
+
+  const X = {
+    ar: {
+      tag: 'ابنِ تسلسلك المخفي من الهاص إلى الملك', langT: 'اللغة', players: 'عدد اللاعبين', names: 'الأسماء', ph: n => 'اللاعب ' + n,
+      start: 'ابدأ اللعبة', cont: 'متابعة اللعبة المحفوظة', rules: 'قواعد مختصرة', homeNote: 'تُلعب على هاتف واحد: تسلّمونه بين اللاعبين، ولا تظهر ورقة أحد إلا في دوره.',
+      passTo: 'سلّم الهاتف إلى', ready: n => 'أنا ' + n + '، ابدأ دوري', roundN: r => 'الجولة ' + r, winOpen: 'نافذة الجوكر مفتوحة ✦',
+      jr: n => n === 1 ? 'جولة' : n === 2 ? 'جولتين' : n + ' جولات', jokerIn: j => 'الجوكر يُفتح بعد ' + j,
+      info: (r, d, g) => 'الجولة ' + r + ' · الكومة ' + d + ' · الأرض ' + g, logB: 'السجل', winOpenB: '✦ نافذة الجوكر مفتوحة هذه الجولة',
+      winShut: (j, k) => 'نافذة الجوكر بعد ' + j + ' (كل ' + k + ' جولات)', oppHand: (h, j) => 'يد ' + h + ' · جوكر ' + j, oppTree: n => 'الشجرة ' + n + '/13',
+      ground: 'الأرض', showAll: n => 'عرض الكل (' + n + ')', empty: 'فارغة', myTree: 'شجرتي', myFam: 'عائلتي', myHand: 'يدي', pickDiscard: n => 'اختر ' + n + ' للتخلص',
+      readyOpen: (run, s) => 'جاهز للبدء: A' + run.map(r => ' ' + r).join('') + ' من ' + s, needOpen: c => 'تحتاج ' + c + ' لتبدأ البناء (الهاص يوضع مع أول 2)',
+      readyNext: c => 'جاهز: ' + c, needNext: c => 'تحتاج ' + c,
+      bOpen: 'ابدأ البناء', bBuild: 'ابنِ', bDone: 'تم البناء ✓', bJoker: 'الجوكر', bDisc: 'التخلص ←', bConfirm: n => 'تخلّص من ' + n + ' ورقة',
+      pdTitle: 'اسحب ورقتك', pdPile: 'من الكومة', pdOpp: 'من خصم ✦',
+      win: n => '🏆 ' + n + ' فاز!', over: 'كُشفت كل الأشجار وفُحصت تلقائيًا: لا مجال للخطأ في الترتيب.', again: 'لعبة جديدة', close: 'إغلاق',
+      rulesT: 'قواعد مختصرة',
+      rulesH: [
+        ['الهدف:', 'أكمل شجرة من 13 ورقة، من الهاص إلى الملك في عائلة واحدة، قبل الجميع.'],
+        ['دورك:', 'اسحب ورقة، وكلما بنيت سحب لك التطبيق ورقة جديدة فتكمل البناء إن استطعت، ثم تتخلص من ورقة فتبقى أوراق يدك كما بدأت.'],
+        ['البناء الافتتاحي:', 'عندما تملك الورقة 2 من عائلتك تُوضع مع الهاص وكل ورقة متتالية بيدك دفعة واحدة.'],
+        ['الجوكر:', 'يُفتح كل 5 جولات (لاعبان) أو 4 (ثلاثة) أو 3 (أربعة). لكل لاعب ميزة واحدة فقط في النافذة: قدرة جوكر، أو الغارة العشوائية، أو السحب من الخصم (يُفتح بعد استنفاد الشراء المعلن، ولا عدد له).'],
+        ['الكومة:', 'إذا نفدت تُخلط الأرض في كومة جديدة.']
+      ],
+      logT: 'سجل اللعبة', groundT: n => 'الأرض (' + n + ')', jokerT: 'قدرات الجوكر',
+      shutNote: j => 'النافذة مغلقة. تُفتح بعد ' + j + '.', usedNote: 'استخدمت ميزتك الوحيدة في هذه النافذة.', left: n => n + ' متبقية', noCount: 'بلا عدد', useB: 'استخدم',
+      whyShut: 'النافذة مغلقة', whyUsed: 'استخدمت ميزتك الوحيدة في هذه النافذة', whyPending: 'أكمل التخلص أولًا', whyNone: 'نفدت الاستخدامات',
+      whyRecall2: 'أخذت ورقتين في هذا التفعيل', whyRecallNeed: c => 'الورقة المطلوبة ' + c + ' ليست في الأرض', whyBuilt: 'استخدمت البناء في هذا الدور',
+      whyAtDraw: 'يُستخدم في بداية دورك عند السحب: يظهر الخيار قبل السحب من الكومة.', whyLockedPurchase: n => 'تُفتح بعد استنفاد الشراء المعلن (' + n + ' متبقية)',
+      d_recall: 'خذ من الأرض الورقة التالية في تسلسلك (حتى ورقتين) وتُبنى فورًا.', d_purchase: 'سمِّ ورقة ولاعبًا: إن كانت معه سلّمها، وإلا ضاع الاستخدام.',
+      d_wild: 'يسدّ خانة ناقصة، وتبني الورقة التي بعدها فورًا (ليس الملك).', d_disrupt: 'أزل آخر ورقة بناها خصم وأرسلها إلى الأرض.',
+      d_pivot: 'ابدّل هاصك بهاص فائض (يعود هاصك القديم إلى الفائض) وتُرمى أوراق شجرتك إلى الأرض.',
+      d_raid: 'اسحب ورقة عشوائية من يد خصم ثم تخلص من ورقة. تحتسب ميزتك الوحيدة في النافذة.',
+      d_oppdraw: 'بدل السحب من الكومة، اسحب ورقة عشوائية من يد خصم لتبحث عن ورقة تحتاجها. تُفتح بعد استنفاد الشراء المعلن.',
+      pOpp: 'الخصم:', pRank: 'الرتبة:', pSuit: 'النوع:', pAsk: 'اطلب', pickOppFor: 'اختر خصمًا:',
+      disruptHint: 'اختر خصمًا لإزالة آخر ورقة في شجرته:', disruptGo: 'نفّذ التخريب',
+      raidHint: 'اختر خصمًا لتسحب ورقة عشوائية من يده:', raidGo: 'نفّذ الغارة',
+      pivotNote: 'تُرمى أوراق شجرتك إلى الأرض، ويعود هاصك الحالي إلى الهاصات الفائضة فيصبح متاحًا للآخرين. اختر هاصك الجديد (لا يراه غيرك):', pivotGo: 'بدّل عائلتي',
+      rdT: 'تخلّص من ورقة', rdNote: c => 'سحبت ' + c + '. اختر ورقة من يدك لترميها إلى الأرض:',
+      odT: 'السحب من الخصم', odHint: 'اختر خصمًا لتسحب ورقة عشوائية من يده بدل الكومة:', odGo: 'اسحب',
+
+      xferB: 'نقل الإدارة', xferT: 'نقل إدارة الغرفة', xferNote: 'إذا كان لدى هاتفك مشكلة، اختر لاعبًا متصلًا ليصبح المضيف. ستستمر المباراة بنفس الحالة، وستعود أنت لاعبًا عاديًا.', xferTo: n => 'انقل الإدارة إلى ' + n, xferNone: 'لا يوجد لاعب آخر متصل الآن.', xferOff: 'هذا اللاعب غير متصل.',
+      resumeHost: c => 'استئناف مباراتي كمضيف (' + c + ')', resumeJoin: c => 'العودة إلى المباراة (' + c + ')', autoRe: 'انقطع الاتصال. تجري محاولة إعادة الاتصال تلقائيًا، وإذا كان المضيف قد أغلق صفحته فسيتابع اللعب حين يعود ويستأنف المباراة.',
+      modeSolo: 'لعب فردي', oppN: 'عدد الخصوم', recentT: 'ما حدث أثناء دور الخصوم', botN: n => 'الكمبيوتر ' + n, soloNote: 'العب وحدك ضد خصوم يديرهم التطبيق، وهي طريقة جيدة لتجربة اللعبة.',
+      modeLocal: 'جهاز واحد', modeOnline: 'أونلاين', modeT: 'طريقة اللعب', yourName: 'اسمك', createRoom: 'إنشاء غرفة', joinRoom: 'انضمام إلى غرفة', codePh: 'رمز الغرفة',
+      join: 'انضم', onlineNote: 'كل لاعب يلعب من هاتفه. المنشئ (المضيف) يجب أن يبقى مفتوحًا طوال المباراة، ولغة الغرفة هي لغة المضيف.',
+      connecting: 'جارٍ الاتصال…', lobbyT: 'غرفة الانتظار', roomCode: 'رمز الغرفة', shareHint: 'أعطِ هذا الرمز لأصدقائك ليدخلوه في «انضمام».', playersN: n => 'اللاعبون (' + n + '/4)',
+      startOnline: 'ابدأ المباراة', needTwoP: 'يلزم لاعبان على الأقل', waitHost: 'بانتظار المضيف ليبدأ المباراة…', youTag: '(أنت)', hostTag: '(المضيف)',
+      back: 'رجوع', leave: 'مغادرة', lost: 'انقطع الاتصال', reconnect: 'إعادة الاتصال', lostHost: 'انقطع الاتصال بالمضيف. إن كان المضيف ما زال مفتوحًا اضغط إعادة الاتصال.',
+      errNoLib: 'مكتبة الاتصال لم تُحمَّل. تحقق من الإنترنت.', errTimeout: 'تعذّر الاتصال. الأونلاين يعمل من الصفحة المستضافة على الإنترنت، وليس من صفحة المعاينة داخل التطبيق.',
+      errFull: 'الغرفة ممتلئة أو بدأت المباراة.', errNoRoom: 'لم أجد غرفة بهذا الرمز.', errGeneric: 'حدث خطأ في الاتصال.',
+      turnOf: n => 'دور ' + n, waitTurn: 'بانتظار حركة اللاعب…', offlineB: n => 'انقطع اتصال: ' + n, rematch: 'مباراة جديدة بنفس اللاعبين', online: 'أونلاين',
+      tBuilt: 'تم البناء', tRecall: 'بُنيت الورقة من الأرض', tWild: 'سُدّت الخانة بالجوكر وبُنيت الورقة التالية', tPivot: 'تغيّرت عائلتك'
+    },
+    en: {
+      tag: 'Build your hidden sequence from Ace to King', langT: 'Language', players: 'Players', names: 'Names', ph: n => 'Player ' + n,
+      start: 'Start game', cont: 'Continue saved game', rules: 'Quick rules', homeNote: 'Played on one phone: pass it between players. Nobody sees a card outside their own turn.',
+      passTo: 'Pass the phone to', ready: n => "I'm " + n + ', start my turn', roundN: r => 'Round ' + r, winOpen: 'Joker window is open ✦',
+      jr: n => n === 1 ? '1 round' : n + ' rounds', jokerIn: j => 'Joker opens in ' + j, info: (r, d, g) => 'Round ' + r + ' · Pile ' + d + ' · Ground ' + g,
+      logB: 'Log', winOpenB: '✦ Joker window is open this round', winShut: (j, k) => 'Joker window in ' + j + ' (every ' + k + ' rounds)',
+      oppHand: (h, j) => 'Hand ' + h + ' · Joker ' + j, oppTree: n => 'Tree ' + n + '/13', ground: 'Ground', showAll: n => 'Show all (' + n + ')', empty: 'Empty',
+      myTree: 'My tree', myFam: 'My family', myHand: 'My hand', pickDiscard: n => 'pick ' + n + ' to discard',
+      readyOpen: (run, s) => 'Ready to start: A' + run.map(r => ' ' + r).join('') + ' of ' + s, needOpen: c => 'You need ' + c + ' to start building (the Ace goes down with your first 2)',
+      readyNext: c => 'Ready: ' + c, needNext: c => 'You need ' + c,
+      bOpen: 'Start building', bBuild: 'Build', bDone: 'Built ✓', bJoker: 'Joker', bDisc: 'Discard →', bConfirm: n => 'Discard ' + n + ' card' + (n === 1 ? '' : 's'),
+      pdTitle: 'Draw your card', pdPile: 'From the pile', pdOpp: 'From an opponent ✦',
+      win: n => '🏆 ' + n + ' wins!', over: 'All trees were revealed and checked automatically: no ordering mistakes are possible.', again: 'New game', close: 'Close',
+      rulesT: 'Quick rules',
+      rulesH: [
+        ['Goal:', 'Complete a 13-card tree, Ace to King in one suit, before everyone else.'],
+        ['Your turn:', 'Draw a card. Each time you build, the app draws you a replacement, so you can keep building if you can. Then discard one card so your hand stays at its starting size.'],
+        ['Opening Build:', 'Once you hold the 2 of your family, it goes down with your Ace and every consecutive card in your hand.'],
+        ['Joker:', 'Opens every 5 rounds (2 players), 4 (3 players) or 3 (4 players). Each player gets only one feature per window: a Joker ability, the Random Hand Raid, or Opponent Draw (unlocked after Declared Purchase is spent, no use limit).'],
+        ['Pile:', 'When it runs out, the Ground is shuffled into a new pile.']
+      ],
+      logT: 'Game log', groundT: n => 'Ground (' + n + ')', jokerT: 'Joker abilities',
+      shutNote: j => 'The window is closed. It opens in ' + j + '.', usedNote: 'You already used your one feature in this window.', left: n => n + ' left', noCount: 'No limit', useB: 'Use',
+      whyShut: 'Window closed', whyUsed: 'You already used your one feature in this window', whyPending: 'Finish discarding first', whyNone: 'No uses left',
+      whyRecall2: 'You took two cards in this activation', whyRecallNeed: c => 'The card you need, ' + c + ', is not in the Ground', whyBuilt: 'You already built this turn',
+      whyAtDraw: 'Used at the start of your turn: the option appears before you draw from the pile.', whyLockedPurchase: n => 'Unlocks after Declared Purchase is spent (' + n + ' left)',
+      d_recall: 'Take the next card of your sequence from the Ground (up to 2); it is built immediately.', d_purchase: 'Name a card and a player: if they hold it they hand it over, otherwise the use is lost.',
+      d_wild: 'Fills a missing slot, then you build the next card at once (never the King).', d_disrupt: "Remove an opponent's last built card and send it to the Ground.",
+      d_pivot: 'Swap your Ace for a set-aside Ace (your old Ace returns to the set-aside pool) and your built cards go to the Ground.',
+      d_raid: "Take a random card from an opponent's hand, then discard one. Counts as your one feature.",
+      d_oppdraw: "Instead of drawing from the pile, take a random card from an opponent's hand to hunt a card you need. Unlocks after Declared Purchase is spent.",
+      pOpp: 'Opponent:', pRank: 'Rank:', pSuit: 'Suit:', pAsk: 'Ask for', pickOppFor: 'Pick an opponent:',
+      disruptHint: "Pick an opponent to remove the last card of their tree:", disruptGo: 'Disrupt',
+      raidHint: "Pick an opponent to take a random card from their hand:", raidGo: 'Raid',
+      pivotNote: 'Your built cards go to the Ground and your current Ace returns to the set-aside Aces, where others can claim it. Pick your new Ace (only you can see this):', pivotGo: 'Change my family',
+      rdT: 'Discard a card', rdNote: c => 'You took ' + c + '. Pick a card from your hand to discard to the Ground:',
+      odT: 'Opponent Draw', odHint: "Pick an opponent to take a random card from instead of the pile:", odGo: 'Draw',
+
+      xferB: 'Transfer host', xferT: 'Transfer room host', xferNote: 'If your phone has a problem, pick a connected player to become the host. The match continues with the same state and you rejoin as a normal player.', xferTo: n => 'Transfer host to ' + n, xferNone: 'No other player is connected right now.', xferOff: 'That player is not connected.',
+      resumeHost: c => 'Resume my match as host (' + c + ')', resumeJoin: c => 'Return to match (' + c + ')', autoRe: 'Connection lost. Reconnecting automatically. If the host closed their page, play continues once they return and resume the match.',
+      modeSolo: 'Solo', oppN: 'Opponents', recentT: 'What happened on the opponents\' turns', botN: n => 'Computer ' + n, soloNote: 'Play alone against opponents run by the app. A good way to try the game.',
+      modeLocal: 'One phone', modeOnline: 'Online', modeT: 'How to play', yourName: 'Your name', createRoom: 'Create a room', joinRoom: 'Join a room', codePh: 'Room code',
+      join: 'Join', onlineNote: "Everyone plays on their own phone. The creator (host) must stay open for the whole match, and the room language is the host's.",
+      connecting: 'Connecting…', lobbyT: 'Lobby', roomCode: 'Room code', shareHint: 'Give this code to your friends so they can enter it under "Join".', playersN: n => 'Players (' + n + '/4)',
+      startOnline: 'Start match', needTwoP: 'At least two players are needed', waitHost: 'Waiting for the host to start the match…', youTag: '(you)', hostTag: '(host)',
+      back: 'Back', leave: 'Leave', lost: 'Connection lost', reconnect: 'Reconnect', lostHost: 'The connection to the host was lost. If the host is still open, tap Reconnect.',
+      errNoLib: 'The connection library did not load. Check your internet.', errTimeout: 'Could not connect. Online play works from the page hosted on the internet, not from an in-app preview page.',
+      errFull: 'The room is full or the match already started.', errNoRoom: 'No room found with that code.', errGeneric: 'A connection error occurred.',
+      turnOf: n => n + "'s turn", waitTurn: 'Waiting for the player to move…', offlineB: n => 'Disconnected: ' + n, rematch: 'New match, same players', online: 'Online',
+      tBuilt: 'Built', tRecall: 'Built a card from the Ground', tWild: 'Slot filled by the Joker and the next card built', tPivot: 'You changed family'
+    }
+  };
+  const t = (k, ...a) => { const v = X[UI.lang][k]; return typeof v === 'function' ? v(...a) : v; };
+  const NM = k => S.NM[UI.lang][k];
+  const SN = s => S.SNAME[UI.lang][s];
+  const isRTL = () => UI.lang === 'ar';
+
+  const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const isRed = s => s === 'H' || s === 'D';
+  const lab = c => S.RL[c.r] + S.SYM[c.s];
+  const L = c => '<bdi dir="ltr">' + lab(c) + '</bdi>';
+
+  const NET = { role: null, peer: null, conns: {}, room: null, conn: null, code: '', name: '', status: '', err: '', lobby: null, pending: [], tm: null };
+  const online = () => !!NET.role || !!(G && G.me != null);
+  const active = () => !!G && G.phase !== 'pass' && G.phase !== 'over' && (!online() || G.turn === G.me);
+  function save() { if (online()) return; try { if (G && G.phase !== 'over') localStorage.setItem(SAVE, JSON.stringify(G)); else localStorage.removeItem(SAVE); } catch (e) {} }
+  function loadSave() { try { const x = localStorage.getItem(SAVE); return x ? JSON.parse(x) : null; } catch (e) { return null; } }
+  function setLang(l) { UI.lang = l; try { localStorage.setItem(LANGK, l); } catch (e) {} }
+
+  function toast(m) {
+    UI.toast = m; render();
+    clearTimeout(UI.tt);
+    UI.tt = setTimeout(() => { UI.toast = ''; render(); }, 3200);
+  }
+  function commit() { save(); render(); }
+
+  function card(c, o) {
+    o = o || {};
+    const a = o.a ? ' data-a="' + o.a + '" data-r="' + c.r + '" data-s="' + c.s + '"' : '';
+    return '<div class="card' + (isRed(c.s) ? ' red' : '') + (o.cls ? ' ' + o.cls : '') + '"' + a + '><b>' + S.RL[c.r] + '</b><span>' + S.SYM[c.s] + '</span></div>';
+  }
+  function treeStrip(p, show) {
+    let h = '<div class="tree">';
+    for (let r = 1; r <= 13; r++) {
+      const e = p.tree[r - 1];
+      if (e && e.j) h += '<div class="slot j">★</div>';
+      else if (e) h += '<div class="slot' + (isRed(e.s) ? ' red' : '') + '"><b>' + S.RL[r] + '</b><span>' + S.SYM[e.s] + '</span></div>';
+      else if (r === 1 && p.tree.length === 0) h += '<div class="slot ghost' + (isRed(p.ace) ? ' red' : '') + '"><b>A</b><span>' + S.SYM[p.ace] + '</span></div>';
+      else h += '<div class="slot e' + (r === p.tree.length + 1 && show ? ' next' : '') + '">' + S.RL[r] + '</div>';
+    }
+    return h + '</div>';
+  }
+  const jTotal = p => Object.values(p.jokers).reduce((a, b) => a + b, 0);
+
+  /* ---------- screens ---------- */
+  function home() {
+    const sv = loadSave();
+    let names = '';
+    for (let i = 0; i < UI.n; i++) names += '<input type="text" maxlength="14" data-i="' + i + '" placeholder="' + esc(t('ph', i + 1)) + '" value="' + esc(UI.names[i]) + '">';
+    return '<div class="wrap"><div class="hero"><div class="su">♠ <span class="r">♥ ♦</span> ♣</div><h1>SUITE SEQUENCE</h1><p>' + t('tag') + '</p></div>' +
+      '<div class="panel"><h3>' + X.ar.langT + ' / ' + X.en.langT + '</h3><div class="seg"><button class="' + (UI.lang === 'ar' ? 'on' : '') + '" data-a="lang" data-l="ar">العربية</button><button class="' + (UI.lang === 'en' ? 'on' : '') + '" data-a="lang" data-l="en">English</button></div>' +
+      '<h3>' + t('modeT') + '</h3><div class="seg"><button class="' + (UI.mode === 'local' ? 'on' : '') + '" data-a="mode" data-m="local">' + t('modeLocal') + '</button><button class="' + (UI.mode === 'online' ? 'on' : '') + '" data-a="mode" data-m="online">' + t('modeOnline') + '</button><button class="' + (UI.mode === 'solo' ? 'on' : '') + '" data-a="mode" data-m="solo">' + t('modeSolo') + '</button></div>' +
+      (UI.mode === 'online' ? onlinePanel() : UI.mode === 'solo' ? soloPanel(sv) :
+      '<h3>' + t('players') + '</h3><div class="seg">' + [2, 3, 4].map(n => '<button class="' + (UI.n === n ? 'on' : '') + '" data-a="n" data-n="' + n + '">' + n + '</button>').join('') + '</div>' +
+      '<h3>' + t('names') + '</h3>' + names +
+      '<button class="btn big" data-a="start">' + t('start') + '</button>' +
+      (sv && sv.phase !== 'over' && !sv.bots ? '<button class="btn green" data-a="continue">' + t('cont') + '</button>' : '')) +
+      '<button class="btn ghost" data-a="rules">' + t('rules') + '</button></div>' +
+      (UI.mode === 'local' ? '<div class="note">' + t('homeNote') + '</div>' : '') + '</div>';
+  }
+
+  function soloPanel(sv) {
+    return '<h3>' + t('yourName') + '</h3><input type="text" maxlength="14" data-k="myName" value="' + esc(UI.myName) + '">' +
+      '<h3>' + t('oppN') + '</h3><div class="seg">' + [1, 2, 3].map(n => '<button class="' + (UI.nb === n ? 'on' : '') + '" data-a="nb" data-n="' + n + '">' + n + '</button>').join('') + '</div>' +
+      '<button class="btn big" data-a="startsolo">' + t('start') + '</button>' +
+      (sv && sv.bots && sv.phase !== 'over' ? '<button class="btn green" data-a="continue">' + t('cont') + '</button>' : '') +
+      '<div class="note">' + t('soloNote') + '</div>';
+  }
+
+  function onlinePanel() {
+    if (NET.status === 'connecting') return '<div class="note">' + t('connecting') + '</div><button class="btn ghost" data-a="netleave">' + t('back') + '</button>';
+    return '<h3>' + t('yourName') + '</h3><input type="text" maxlength="14" data-k="myName" value="' + esc(UI.myName) + '">' +
+      (NET.err ? '<div class="note" style="color:#e2574c">' + esc(NET.err) + '</div>' : '') +
+      (lsGet(HOSTK) ? '<button class="btn green" data-a="resumehost">' + t('resumeHost', lsGet(HOSTK).code) + '</button>' : '') +
+      (lsGet(JOINK) ? '<button class="btn green" data-a="resumejoin">' + t('resumeJoin', lsGet(JOINK).code) + '</button>' : '') +
+      '<button class="btn big" data-a="create">' + t('createRoom') + '</button>' +
+      '<h3>' + t('joinRoom') + '</h3><input type="text" maxlength="4" data-k="codeIn" placeholder="' + esc(t('codePh')) + '" value="' + esc(UI.codeIn) + '" style="text-align:center;letter-spacing:6px;text-transform:uppercase">' +
+      '<button class="btn green" data-a="join">' + t('join') + '</button><div class="note">' + t('onlineNote') + '</div>';
+  }
+
+  function lobbyScreen() {
+    const L0 = NET.lobby || { names: [], seat: 0 };
+    const host = NET.role === 'host';
+    return '<div class="wrap"><div class="hero"><h1>' + t('lobbyT') + '</h1></div><div class="panel"><h3>' + t('roomCode') + '</h3>' +
+      '<div style="font-size:44px;font-weight:800;letter-spacing:10px;text-align:center;direction:ltr">' + esc(NET.code) + '</div><div class="note">' + t('shareHint') + '</div>' +
+      '<h3>' + t('playersN', L0.names.length) + '</h3>' +
+      L0.names.map((n, i) => '<div class="pl"><b>' + esc(n) + '</b> <small>' + (i === 0 ? t('hostTag') + ' ' : '') + (i === L0.seat ? t('youTag') : '') + '</small></div>').join('') +
+      (host ? '<button class="btn big" data-a="startonline"' + (L0.names.length >= 2 ? '' : ' disabled') + '>' + t('startOnline') + '</button>' + (L0.names.length < 2 ? '<div class="note">' + t('needTwoP') + '</div>' : '') : '<div class="note">' + t('waitHost') + '</div>') +
+      '<button class="btn ghost" data-a="netleave">' + t('leave') + '</button></div></div>';
+  }
+
+  function waitScreen() {
+    const me = G.me, p = G.players[me], tp = G.players[G.turn], open = S.windowOpen(G);
+    let h = '<div class="wrap"><div class="top"><div><b>' + esc(p.name) + '</b><div class="rd">' + t('info', G.round, G.draw.length, G.ground.length) + '</div></div>' +
+      '<div style="display:flex;gap:6px"><button data-a="log">' + t('logB') + '</button>' + hostBtn() + '<button data-a="rules">?</button></div></div>';
+    h += open ? '<div class="win open">' + t('winOpenB') + '</div>' : '<div class="win shut">' + t('winShut', t('jr', S.roundsToWindow(G)), G.K) + '</div>';
+    h += '<div class="win" style="background:#e3ecff;color:#1f2a44;font-weight:700;text-align:center">' + esc(t('turnOf', tp.name)) + ' — ' + t('waitTurn') + '</div>';
+    h += oppBlock(me);
+    const gl = G.ground.slice(-6);
+    h += '<div class="sec"><h4>' + t('ground') + ' <small data-a="ground" style="color:var(--blue);cursor:pointer">' + t('showAll', G.ground.length) + '</small></h4><div class="hand">' +
+      (gl.length ? gl.map(c => card(c, { cls: 'mini' })).join('') : '<small style="color:var(--mut)">' + t('empty') + '</small>') + '</div></div>';
+    h += '<div class="sec"><h4>' + t('myTree') + ' <span class="fam">' + t('myFam') + ' <span class="' + (isRed(p.ace) ? 'red' : '') + '"><bdi dir="ltr">' + S.SYM[p.ace] + '</bdi> ' + SN(p.ace) + '</span></span></h4>' + treeStrip(p, false) + '</div>';
+    h += '<div class="sec"><h4>' + t('myHand') + '</h4><div class="hand">' + p.hand.map(c => card(c, {})).join('') + '</div></div></div>';
+    return h;
+  }
+
+  function passScreen() {
+    const p = S.cur(G);
+    const open = S.windowOpen(G);
+    return '<div class="pass"><div class="k">🂠</div><h1>' + t('passTo') + '</h1><h2>' + esc(p.name) + '</h2>' +
+      '<div class="note">' + t('roundN', G.round) + ' · ' + (open ? t('winOpen') : t('jokerIn', t('jr', S.roundsToWindow(G)))) + '</div>' +
+      '<button class="btn big green" data-a="' + (UI.hold ? 'unhold' : 'ready') + '">' + esc(t('ready', p.name)) + '</button></div>';
+  }
+
+  function hostBtn() { return NET.role === 'host' && NET.room && NET.room.g ? '<button data-a="xfermenu">' + t('xferB') + '</button>' : ''; }
+  function oppBlock(ex) {
+    if (ex == null) ex = G.turn;
+    return '<div class="sec"><div class="opps">' + G.players.map((o, i) => i === ex ? '' :
+      '<div class="opp"><b>' + esc(o.name) + '</b><span>' + t('oppHand', o.hand.length, jTotal(o)) + '</span><div class="bar"><i style="width:' + (o.tree.length / 13 * 100) + '%"></i></div><span>' + t('oppTree', o.tree.length) + '</span></div>').join('') + '</div></div>';
+  }
+
+  function turnScreen() {
+    const p = S.cur(G), ti = G.ti, open = S.windowOpen(G);
+    const bi = S.buildInfo(G);
+    const pre = G.phase === 'predraw';
+    let h = '<div class="wrap">';
+    h += '<div class="top"><div><b>' + esc(p.name) + '</b><div class="rd">' + t('info', G.round, G.draw.length, G.ground.length) + '</div></div>' +
+      '<div style="display:flex;gap:6px"><button data-a="log">' + t('logB') + '</button>' + hostBtn() + '<button data-a="rules">?</button></div></div>';
+    h += open ? '<div class="win open">' + t('winOpenB') + '</div>' : '<div class="win shut">' + t('winShut', t('jr', S.roundsToWindow(G)), G.K) + '</div>';
+    if (G.bots && UI.recent.length) h += '<div class="sec"><h4>' + t('recentT') + '</h4>' + UI.recent.map(x => '<div class="note" style="margin:2px 0">' + esc(x.t) + '</div>').join('') + '</div>';
+    h += oppBlock();
+
+    const gl = G.ground.slice(-6);
+    h += '<div class="sec"><h4>' + t('ground') + ' <small data-a="ground" style="color:var(--blue);cursor:pointer">' + t('showAll', G.ground.length) + '</small></h4><div class="hand">' +
+      (gl.length ? gl.map(c => card(c, { cls: 'mini' })).join('') : '<small style="color:var(--mut)">' + t('empty') + '</small>') + '</div></div>';
+
+    h += '<div class="sec"><h4>' + t('myTree') + ' <span class="fam">' + t('myFam') + ' <span class="' + (isRed(p.ace) ? 'red' : '') + '"><bdi dir="ltr">' + S.SYM[p.ace] + '</bdi> ' + SN(p.ace) + '</span></span></h4>' + treeStrip(p, true);
+    if (bi.type === 'open') {
+      h += '<div class="hint">' + (bi.run.length ? t('readyOpen', bi.run.map(r => S.RL[r]), S.SYM[p.ace]) : t('needOpen', L(bi.need))) + '</div>';
+    } else {
+      h += '<div class="hint">' + (bi.can ? t('readyNext', L(bi.need)) : t('needNext', L(bi.need))) + '</div>';
+    }
+    h += '</div>';
+
+    const canSet = new Set();
+    if (G.phase === 'build') {
+      if (bi.type === 'open') bi.run.forEach(r => canSet.add(r + p.ace));
+      else if (bi.can) canSet.add(bi.need.r + bi.need.s);
+    }
+    const need = G.phase === 'discard' ? ti.need : 0;
+    h += '<div class="sec"><h4>' + t('myHand') + (G.phase === 'discard' ? ' <small>' + t('pickDiscard', need) + '</small>' : '') + '</h4><div class="hand">' +
+      p.hand.map(c => {
+        let cls = '';
+        if (canSet.has(c.r + c.s)) cls += ' can';
+        if (ti.drawn && ti.drawn.r === c.r && ti.drawn.s === c.s && G.phase === 'build') cls += ' new';
+        if (UI.sel.includes(c.r + c.s)) cls += ' sel';
+        return card(c, { cls, a: G.phase === 'discard' ? 'sel' : '' });
+      }).join('') + '</div></div>';
+
+    h += '<div class="actions"><div class="in">';
+    if (pre) {
+      h += '<button class="btn green" data-a="pile">' + t('pdPile') + '</button><button class="btn gold" data-a="m-oppdraw">' + t('pdOpp') + '</button>';
+    } else if (G.phase === 'build') {
+      const can = bi.type === 'open' ? bi.run.length > 0 : bi.can;
+      h += '<button class="btn green" data-a="build"' + (can ? '' : ' disabled') + '>' + (bi.type === 'open' ? t('bOpen') : t('bBuild')) + '</button>';
+      h += '<button class="btn gold" data-a="joker">' + t('bJoker') + (open ? ' ✦' : '') + '</button>';
+      h += '<button class="btn" data-a="todiscard">' + t('bDisc') + '</button>';
+    } else {
+      h += '<button class="btn red" data-a="confirm"' + (UI.sel.length === need ? '' : ' disabled') + '>' + t('bConfirm', need) + '</button>';
+    }
+    h += '</div></div></div>';
+    return h;
+  }
+
+  function overScreen() {
+    return '<div class="wrap over"><div class="hero"><h1>SUITE SEQUENCE</h1></div><h2>' + esc(t('win', G.players[G.winner].name)) + '</h2>' +
+      '<div class="note">' + t('over') + '</div>' +
+      G.players.map((p, i) => '<div class="pl' + (i === G.winner ? ' w' : '') + '"><b>' + esc(p.name) + '</b> <span class="fam"><span class="' + (isRed(p.ace) ? 'red' : '') + '">' + S.SYM[p.ace] + '</span></span>' + treeStrip(p, false) + '</div>').join('') +
+      '<button class="btn big" data-a="again">' + t('again') + '</button></div>';
+  }
+
+  /* ---------- modals ---------- */
+  function sheet(inner, forced) {
+    return '<div class="ov" data-forced="' + (forced ? 1 : 0) + '"><div class="sheet">' + inner + (forced ? '' : '<button class="btn ghost" data-a="close">' + t('close') + '</button>') + '</div></div>';
+  }
+  function abRow(c, name, left, desc, act, enabled, why) {
+    return '<div class="ab" style="--c:' + c + '"><div class="t"><span class="nm">' + name + '</span><span class="u">' + left + '</span></div><p>' + desc + '</p>' +
+      (enabled ? '<button class="btn" data-a="' + act + '">' + t('useB') + '</button>' : '<div class="why">' + why + '</div>') + '</div>';
+  }
+  function oppChoices(filter, curI, act) {
+    return '<div class="choices">' + G.players.map((o, i) => i === G.turn ? '' :
+      '<button class="ch' + (curI === i ? ' on' : '') + '" data-a="' + (act || 'pick-opp') + '" data-i="' + i + '"' + (filter && !filter(o) ? ' disabled' : '') + '>' + esc(o.name) + '</button>').join('') + '</div>';
+  }
+
+  function modal() {
+    const m = UI.modal;
+    if (!m) return '';
+    const p = active() ? S.cur(G) : null;
+    if (m.type === 'xfer') {
+      const room = NET.room; if (!room) return '';
+      const opts = G.players.map((o, i) => ({ o, i })).filter(x => x.i !== room.seatOf('host') && Object.keys(NET.conns).some(k => room.seatOf(k) === x.i));
+      return sheet('<h3>' + t('xferT') + '</h3><div class="note">' + t('xferNote') + '</div>' +
+        (opts.length ? opts.map(x => '<button class="btn" data-a="xfer" data-i="' + x.i + '">' + esc(t('xferTo', x.o.name)) + '</button>').join('') : '<div class="note">' + t('xferNone') + '</div>'));
+    }
+    if (m.type === 'rules') {
+      return sheet('<h3>' + t('rulesT') + '</h3><div class="rules">' + X[UI.lang].rulesH.map(r => '<p><b>' + r[0] + '</b> ' + r[1] + '</p>').join('') + '</div>');
+    }
+    if (m.type === 'log') {
+      return sheet('<h3>' + t('logT') + '</h3>' + G.log.slice(-40).reverse().map(e => '<div class="logrow"><small>' + e.round + '</small> ' + esc(e.t) + '</div>').join(''));
+    }
+    if (m.type === 'ground') {
+      let h = '<h3>' + t('groundT', G.ground.length) + '</h3>';
+      for (const s of S.SUITS) {
+        const cs = G.ground.filter(c => c.s === s).sort((a, b) => a.r - b.r);
+        h += '<div class="gsuit"><span class="sn">' + S.SYM[s] + ' ' + SN(s) + '</span>' + (cs.length ? cs.map(c => card(c, { cls: 'mini' })).join('') : '<small style="color:var(--mut)">—</small>') + '</div>';
+      }
+      return sheet(h);
+    }
+    if (!p) return '';
+    if (G.ti && G.ti.pending) {
+      return sheet('<h3>' + t('rdT') + '</h3><div class="note">' + t('rdNote', L(G.ti.pending)) + '</div><div class="hand">' +
+        p.hand.map(c => card(c, { a: 'raiddiscard', cls: G.ti.pending.r === c.r && G.ti.pending.s === c.s ? 'new' : '' })).join('') + '</div>', true);
+    }
+    if (m.type === 'oppdraw') {
+      return sheet('<h3>' + t('odT') + '</h3><div class="hint">' + t('odHint') + '</div>' + oppChoices(o => o.hand.length > 0, m.oi) +
+        '<button class="btn gold" data-a="do-oppdraw"' + (m.oi != null ? '' : ' disabled') + '>' + t('odGo') + '</button>');
+    }
+    if (m.type === 'joker') {
+      const ti = G.ti, open = S.windowOpen(G);
+      const used = ti.joker && ti.joker !== 'recall';
+      const shut = !open ? t('whyShut') : used ? t('whyUsed') : ti.pending ? t('whyPending') : '';
+      let h = '<h3>' + t('jokerT') + '</h3>';
+      if (!open) h += '<div class="note">' + t('shutNote', t('jr', S.roundsToWindow(G))) + '</div>';
+      else if (used) h += '<div class="note">' + t('usedNote') + '</div>';
+      const need = S.recallNeed(G);
+      const rcWhy = shut || (p.jokers.recall <= 0 ? t('whyNone') : ti.joker === 'recall' && ti.recallTaken >= 2 ? t('whyRecall2') : t('whyRecallNeed', L(need)));
+      h += abRow('#2f6db5', NM('recall'), t('left', p.jokers.recall), t('d_recall'), 'recall', S.recallCanTake(G), rcWhy);
+      h += abRow('#e2574c', NM('purchase'), t('left', p.jokers.purchase), t('d_purchase'), 'm-purchase', !shut && !ti.joker && p.jokers.purchase > 0, shut || (p.jokers.purchase <= 0 ? t('whyNone') : ''));
+      const w = S.wildInfo(G);
+      h += abRow('#c9a227', NM('wild'), t('left', p.jokers.wild), t('d_wild'), 'wild', !shut && !ti.joker && !ti.buildDone && p.jokers.wild > 0 && w.can, shut || (p.jokers.wild <= 0 ? t('whyNone') : ti.buildDone ? t('whyBuilt') : w.why));
+      h += abRow('#8a5cc2', NM('disrupt'), t('left', p.jokers.disrupt), t('d_disrupt'), 'm-disrupt', !shut && !ti.joker && p.jokers.disrupt > 0, shut || (p.jokers.disrupt <= 0 ? t('whyNone') : ''));
+      if (G.n < 4) h += abRow('#2e8b57', NM('pivot'), t('left', p.jokers.pivot), t('d_pivot'), 'm-pivot', !shut && !ti.joker && p.jokers.pivot > 0, shut || (p.jokers.pivot <= 0 ? t('whyNone') : ''));
+      h += abRow('#555', NM('raid'), t('noCount'), t('d_raid'), 'm-raid', open && !ti.joker && !ti.pending, !open ? t('whyShut') : ti.joker ? t('whyUsed') : t('whyPending'));
+      h += abRow('#0f8b8d', NM('oppdraw'), t('noCount'), t('d_oppdraw'), '', false, p.jokers.purchase > 0 ? t('whyLockedPurchase', p.jokers.purchase) : t('whyAtDraw'));
+      return sheet(h);
+    }
+    if (m.type === 'purchase') {
+      let h = '<h3>' + NM('purchase') + '</h3><div class="hint">' + t('pOpp') + '</div>' + oppChoices(null, m.oi);
+      h += '<div class="hint">' + t('pRank') + '</div><div class="choices">' + [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(r => '<button class="ch' + (m.r === r ? ' on' : '') + '" data-a="pick-rank" data-r="' + r + '">' + S.RL[r] + '</button>').join('') + '</div>';
+      h += '<div class="hint">' + t('pSuit') + '</div><div class="choices">' + S.SUITS.map(s => '<button class="ch' + (isRed(s) ? ' red' : '') + (m.s === s ? ' on' : '') + '" data-a="pick-suit" data-s="' + s + '">' + S.SYM[s] + '</button>').join('') + '</div>';
+      h += '<button class="btn red" data-a="do-purchase"' + (m.oi != null && m.r && m.s ? '' : ' disabled') + '>' + t('pAsk') + (m.r && m.s ? ' ' + L({ r: m.r, s: m.s }) : '') + '</button>';
+      return sheet(h);
+    }
+    if (m.type === 'disrupt') {
+      return sheet('<h3>' + NM('disrupt') + '</h3><div class="hint">' + t('disruptHint') + '</div>' + oppChoices(o => o.tree.length >= 2, m.oi) +
+        '<button class="btn red" data-a="do-disrupt"' + (m.oi != null ? '' : ' disabled') + '>' + t('disruptGo') + '</button>');
+    }
+    if (m.type === 'raid') {
+      return sheet('<h3>' + NM('raid') + '</h3><div class="hint">' + t('raidHint') + '</div>' + oppChoices(null, m.oi) +
+        '<button class="btn red" data-a="do-raid"' + (m.oi != null ? '' : ' disabled') + '>' + t('raidGo') + '</button>');
+    }
+    if (m.type === 'pivot') {
+      return sheet('<h3>' + NM('pivot') + '</h3><div class="note">' + t('pivotNote') + '</div><div class="choices">' +
+        G.setAside.map(s => '<button class="ch' + (isRed(s) ? ' red' : '') + (m.s === s ? ' on' : '') + '" data-a="pick-suit" data-s="' + s + '">' + S.SYM[s] + ' ' + SN(s) + '</button>').join('') + '</div>' +
+        '<button class="btn red" data-a="do-pivot"' + (m.s ? '' : ' disabled') + '>' + t('pivotGo') + '</button>');
+    }
+    if (m.type === 'raidDiscard') {
+      return sheet('<h3>' + t('rdT') + '</h3><div class="note">' + t('rdNote', G.ti.pending ? L(G.ti.pending) : '') + '</div><div class="hand">' +
+        p.hand.map(c => card(c, { a: 'raiddiscard', cls: G.ti.pending && G.ti.pending.r === c.r && G.ti.pending.s === c.s ? 'new' : '' })).join('') + '</div>', true);
+    }
+    return '';
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    const lang = G ? G.lang : UI.lang;
+    if (G && G.lang && G.lang !== UI.lang) UI.lang = G.lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    let h;
+    if (online() && G && !active() && UI.modal && ['rules', 'log', 'ground', 'xfer'].indexOf(UI.modal.type) < 0) { UI.modal = null; UI.sel = []; }
+    if (!G) h = NET.lobby ? lobbyScreen() : home();
+    else if (G.phase === 'over') h = overScreen();
+    else if (online() && G.turn !== G.me) h = waitScreen();
+    else if (G.phase === 'pass') h = passScreen();
+    else h = turnScreen();
+    if (online() && NET.status === 'lost') h += '<div class="ov" data-forced="1"><div class="sheet"><h3>' + t('lost') + '</h3><div class="note">' + (NET.tries > 0 && NET.tries <= 40 ? t('autoRe') : t('lostHost')) + '</div><button class="btn big" data-a="reconnect">' + t('reconnect') + '</button><button class="btn ghost" data-a="netleave">' + t('leave') + '</button></div></div>';
+    app.innerHTML = h + modal() + (UI.toast ? '<div class="toast">' + esc(UI.toast) + '</div>' : '');
+  }
+
+  /* ---------- actions ---------- */
+  function res(r, okMsg) {
+    if (!r.ok) { toast(r.msg); return false; }
+    if (okMsg || r.msg) toast(okMsg || r.msg);
+    return true;
+  }
+
+  /* ---------- online (WebRTC through PeerJS; the host is the authority) ---------- */
+  const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const HOSTK = 'suite_sequence_host_v1', JOINK = 'suite_sequence_join_v1';
+  const genCode = () => { let c = ''; for (let i = 0; i < 4; i++) c += ALPHA[Math.floor(Math.random() * ALPHA.length)]; return c; };
+  const genTok = () => Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8);
+  const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+  function loadLib(cb) {
+    if (window.Peer) return cb(true);
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+    s.onload = () => cb(!!window.Peer); s.onerror = () => cb(false);
+    document.head.appendChild(s);
+  }
+  function netReset() {
+    clearTimeout(NET.tm); clearTimeout(NET.rt);
+    try { if (NET.peer) NET.peer.destroy(); } catch (e) {}
+    NET.role = null; NET.peer = null; NET.conns = {}; NET.room = null; NET.conn = null; NET.code = ''; NET.status = ''; NET.lobby = null; NET.pending = []; NET.re = false;
+  }
+  function netLeave() { netReset(); lsDel(HOSTK); lsDel(JOINK); NET.err = ''; NET.tries = 0; G = null; UI.modal = null; UI.sel = []; render(); }
+  function netFail(k) { const e = t(k); netReset(); NET.err = e; render(); }
+  function startTimer(k) { clearTimeout(NET.tm); NET.tm = setTimeout(() => { if (NET.status === 'connecting') netFail(k || 'errTimeout'); }, 12000); }
+  function myName() { return (UI.myName || '').trim() || t('ph', 1); }
+
+  function saveHost() {
+    if (NET.role !== 'host' || !NET.room || !NET.room.g) return;
+    if (NET.room.g.phase === 'over') { lsDel(HOSTK); return; }
+    lsSet(HOSTK, { code: NET.code, name: NET.hostName, tok: NET.hostTok || 'host', room: NET.room.save() });
+  }
+  function pushAll() {
+    const room = NET.room; if (!room) return;
+    Object.keys(NET.conns).forEach(id => {
+      const c = NET.conns[id], seat = room.seatOf(id);
+      try { c.send(room.g ? { t: 'v', v: room.view(seat) } : { t: 'lobby', names: room.names(), seat, lang: room.lang, code: NET.code }); } catch (e) {}
+    });
+    if (room.g) { G = room.view(room.seatOf('host')); } else { NET.lobby = { names: room.names(), seat: 0 }; }
+    saveHost();
+    render();
+  }
+  function hostHandlers(peer) {
+    peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) {} });
+    peer.on('connection', conn => {
+      const id = conn.connectionId || conn.peer;
+      conn.on('data', msg => {
+        const room = NET.room; if (!room || !msg) return;
+        if (msg.t === 'join') {
+          const seat = room.join(id, String(msg.name || ''), msg.tok);
+          if (seat < 0) { try { conn.send({ t: 'err', k: 'errFull' }); } catch (e) {} return; }
+          NET.conns[id] = conn; pushAll();
+        } else if (msg.t === 'i') {
+          const seat = room.seatOf(id);
+          if (seat < 0 || typeof msg.op !== 'string') return;
+          const r = room.intent(seat, msg.op, (msg.a && typeof msg.a === 'object') ? msg.a : {});
+          pushAll();
+          try { conn.send({ t: 'r', r }); } catch (e) {}
+        }
+      });
+      conn.on('close', () => { if (NET.conns[id]) { delete NET.conns[id]; if (NET.room) { NET.room.leave(id); pushAll(); } } });
+    });
+  }
+  function netCreate() {
+    NET.err = ''; setLang(UI.lang);
+    NET.status = 'connecting'; render(); startTimer();
+    loadLib(ok => {
+      if (!ok) return netFail('errNoLib');
+      const code = genCode();
+      let peer;
+      try { peer = new window.Peer('ssq-' + code); } catch (e) { return netFail('errGeneric'); }
+      NET.peer = peer; NET.role = 'host'; NET.code = code; NET.hostName = myName(); NET.hostTok = 'host';
+      peer.on('open', () => {
+        NET.status = 'ready'; clearTimeout(NET.tm);
+        NET.room = new S.Room(UI.lang); NET.room.join('host', NET.hostName, 'host'); pushAll();
+      });
+      peer.on('error', er => { if (er && er.type === 'unavailable-id') { netReset(); netCreate(); } else if (NET.status === 'connecting') netFail('errGeneric'); });
+      hostHandlers(peer);
+    });
+  }
+  /* the host reopens the same room from the saved state; players reconnect by themselves */
+  function netResume(tries) {
+    const sv = lsGet(HOSTK); if (!sv) return;
+    NET.err = ''; NET.status = 'connecting'; render();
+    loadLib(ok => {
+      if (!ok) return netFail('errNoLib');
+      let peer;
+      try { peer = new window.Peer('ssq-' + sv.code); } catch (e) { return netFail('errGeneric'); }
+      NET.peer = peer; NET.role = 'host'; NET.code = sv.code; NET.hostName = sv.name; NET.hostTok = sv.tok || 'host';
+      let opened = false;
+      peer.on('open', () => {
+        opened = true; NET.status = 'ready'; clearTimeout(NET.tm);
+        NET.room = S.Room.restore(sv.room);
+        NET.room.join('host', sv.name, sv.tok || 'host');
+        UI.lang = NET.room.lang; pushAll();
+      });
+      peer.on('error', er => {
+        if (opened) return;
+        if (er && er.type === 'unavailable-id' && (tries || 0) < 8) { try { peer.destroy(); } catch (e) {} NET.peer = null; NET.role = null; setTimeout(() => netResume((tries || 0) + 1), 2500); }
+        else netFail('errGeneric');
+      });
+      hostHandlers(peer);
+    });
+  }
+  function scheduleRetry() {
+    clearTimeout(NET.rt);
+    if (NET.role !== 'client' && !NET.re) return;
+    NET.tries = (NET.tries || 0) + 1;
+    if (NET.tries > 40) { NET.status = 'lost'; NET.re = false; render(); return; }
+    NET.status = 'lost'; render();
+    NET.rt = setTimeout(() => netJoin(true), 3000);
+  }
+  function netJoin(re, fromSaved) {
+    NET.err = '';
+    let code, name;
+    if (fromSaved) { const sv = lsGet(JOINK); if (!sv) return; code = sv.code; name = sv.name; NET.tok = sv.tok; }
+    else { code = re ? NET.code : (UI.codeIn || '').trim().toUpperCase(); name = re ? NET.name : myName(); if (!NET.tok) NET.tok = genTok(); }
+    if (code.length !== 4) { NET.err = t('errNoRoom'); render(); return; }
+    const tok = NET.tok, keepG = (re || fromSaved);
+    const tries = re ? NET.tries : 0;
+    netReset(); NET.code = code; NET.name = name; NET.tok = tok; NET.tries = tries; NET.re = !!re; NET.status = re ? 'lost' : 'connecting';
+    if (re) NET.role = 'client';
+    if (!re) { render(); startTimer(); }
+    loadLib(ok => {
+      if (!ok) return re ? scheduleRetry() : netFail('errNoLib');
+      let peer;
+      try { peer = new window.Peer(); } catch (e) { return re ? scheduleRetry() : netFail('errGeneric'); }
+      NET.peer = peer; NET.role = 'client';
+      peer.on('error', er => {
+        if (re) { scheduleRetry(); return; }
+        if (er && er.type === 'peer-unavailable') netFail('errNoRoom'); else if (NET.status === 'connecting') netFail('errGeneric');
+      });
+      peer.on('open', () => {
+        const conn = peer.connect('ssq-' + code, { reliable: true, serialization: 'json' });
+        NET.conn = conn;
+        conn.on('open', () => { conn.send({ t: 'join', name, tok }); });
+        conn.on('data', msg => {
+          if (!msg) return;
+          const good = () => { NET.status = 'ready'; NET.re = false; NET.tries = 0; clearTimeout(NET.tm); clearTimeout(NET.rt); };
+          if (msg.t === 'lobby') { good(); NET.lobby = { names: msg.names, seat: msg.seat }; if (msg.lang) UI.lang = msg.lang; lsSet(JOINK, { code, name: msg.names[msg.seat] || name, tok }); render(); }
+          else if (msg.t === 'v') { good(); G = msg.v; NET.lobby = G ? null : NET.lobby; if (G && G.phase === 'over') lsDel(JOINK); else lsSet(JOINK, { code, name: G.players[G.me].name, tok }); render(); }
+          else if (msg.t === 'xfer' && msg.data) { becomeHost(msg.code, msg.data); }
+          else if (msg.t === 'r') { const cb = NET.pending.shift(); if (cb) cb(msg.r); }
+          else if (msg.t === 'err') { if (re) scheduleRetry(); else netFail(msg.k || 'errFull'); }
+        });
+        conn.on('close', () => { if (NET.role === 'client') scheduleRetry(); });
+      });
+      if (re) { clearTimeout(NET.tm); NET.tm = setTimeout(() => { if (NET.status !== 'ready') scheduleRetry(); }, 10000); }
+    });
+  }
+  /* hand the room over to another player: they become the host, the old host plays as a client */
+  function transferTo(seat) {
+    const room = NET.room; if (NET.role !== 'host' || !room || !room.g) return;
+    const id = Object.keys(NET.conns).find(k => room.seatOf(k) === seat);
+    if (!id || !NET.conns[id]) { toast(t('xferOff')); return; }
+    const code = NET.code, myTok = NET.hostTok || 'host', myNm = NET.hostName;
+    try { NET.conns[id].send({ t: 'xfer', code, data: room.save() }); } catch (e) { toast(t('xferOff')); return; }
+    UI.modal = null;
+    setTimeout(() => {
+      const keep = G;
+      netReset(); lsDel(HOSTK); G = keep;
+      lsSet(JOINK, { code, name: myNm, tok: myTok });
+      NET.code = code; NET.name = myNm; NET.tok = myTok; NET.tries = 1;
+      setTimeout(() => netJoin(true), 1500);
+      render();
+    }, 700);
+  }
+  function becomeHost(code, data) {
+    const keep = G, me = G && G.players ? G.players[G.me].name : '';
+    const tok = NET.tok;
+    netReset(); G = keep;
+    lsSet(HOSTK, { code, name: me, tok, room: data });
+    UI.lang = data.lang || UI.lang;
+    netResume(0);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (NET.role === 'host' && NET.peer && NET.peer.disconnected) { try { NET.peer.reconnect(); } catch (e) {} }
+    if (NET.status === 'lost' && NET.tries > 0) { clearTimeout(NET.rt); netJoin(true); }
+  });
+
+  /* run one game command: local, as host (authority) or as client (intent to the host) */
+  function run(op, args, cb) {
+    if (NET.role === 'client') {
+      if (!NET.conn || !NET.conn.open) { NET.status = 'lost'; render(); return; }
+      NET.pending.push(cb || (() => {}));
+      NET.conn.send({ t: 'i', op, a: args || {} });
+      return;
+    }
+    let r;
+    if (NET.role === 'host') { r = NET.room.intent(NET.room.seatOf('host'), op, args || {}); pushAll(); }
+    else r = S.exec(G, op, args || {});
+    if (cb) cb(r);
+  }
+  function advance() {
+    if (!G || !G.bots) return;
+    const last = G.log[G.log.length - 1];
+    S.runBots(G);
+    const i = last ? G.log.lastIndexOf(last) : -1;
+    UI.recent = (i >= 0 ? G.log.slice(i + 1) : G.log.slice(-8)).slice(-8);
+  }
+  function act(op, args, okMsg, after) {
+    run(op, args, r => {
+      if (!r.ok) { toast(r.msg); return; }
+      if (after) after(r);
+      if (!online()) { if (G.bots && G.phase === 'pass') advance(); save(); }
+      if (okMsg || r.msg) toast(okMsg || r.msg); else render();
+    });
+  }
+
+  document.addEventListener('input', e => {
+    const i = e.target.dataset && e.target.dataset.i;
+    if (e.target.tagName === 'INPUT' && i != null) UI.names[+i] = e.target.value;
+    const k = e.target.dataset && e.target.dataset.k;
+    if (e.target.tagName === 'INPUT' && k) UI[k] = k === 'codeIn' ? e.target.value.toUpperCase() : e.target.value;
+  });
+
+  document.addEventListener('click', e => {
+    const ov = e.target.classList && e.target.classList.contains('ov') ? e.target : null;
+    if (ov && ov.dataset.forced !== '1') { UI.modal = null; render(); return; }
+    const t0 = e.target.closest('[data-a]');
+    if (!t0) return;
+    const a = t0.dataset.a, d = t0.dataset;
+    const m = UI.modal;
+    switch (a) {
+      case 'lang': setLang(d.l); render(); break;
+      case 'n': UI.n = +d.n; render(); break;
+      case 'nb': UI.nb = +d.n; render(); break;
+      case 'startsolo': {
+        const names = [(UI.myName || '').trim() || t('ph', 1)];
+        for (let i = 1; i <= UI.nb; i++) names.push(t('botN', i));
+        G = S.newGame(names, UI.lang); G.bots = names.slice(1).map((_, i) => i + 1);
+        UI.hold = false; UI.modal = null; UI.sel = []; advance(); commit(); break;
+      }
+      case 'start': {
+        const names = [];
+        for (let i = 0; i < UI.n; i++) names.push((UI.names[i] || '').trim() || t('ph', i + 1));
+        G = S.newGame(names, UI.lang); UI.hold = false; UI.modal = null; commit(); break;
+      }
+      case 'continue': G = loadSave(); if (G && G.bots) { advance(); } if (G) { UI.hold = G.phase !== 'pass' && G.phase !== 'over'; setLang(G.lang || 'ar'); } render(); break;
+      case 'unhold': UI.hold = false; render(); break;
+      case 'mode': UI.mode = d.m; NET.err = ''; render(); break;
+      case 'create': netCreate(); break;
+      case 'join': netJoin(false); break;
+      case 'reconnect': NET.tries = 1; netJoin(true); break;
+      case 'xfermenu': UI.modal = { type: 'xfer' }; render(); break;
+      case 'xfer': transferTo(+d.i); break;
+      case 'resumehost': netResume(0); break;
+      case 'resumejoin': netJoin(false, true); break;
+      case 'netleave': netLeave(); break;
+      case 'startonline': if (NET.room && NET.room.start()) pushAll(); break;
+      case 'ready': act('ready', {}, null, () => { UI.sel = []; }); break;
+      case 'pile': act('pile'); break;
+      case 'm-oppdraw': UI.modal = { type: 'oppdraw', oi: null }; render(); break;
+      case 'do-oppdraw': act('oppdraw', { oi: m.oi }, null, () => { UI.modal = null; }); break;
+      case 'rules': UI.modal = { type: 'rules' }; render(); break;
+      case 'log': UI.modal = { type: 'log' }; render(); break;
+      case 'ground': UI.modal = { type: 'ground' }; render(); break;
+      case 'close': UI.modal = null; render(); break;
+      case 'build': act('build'); break;
+      case 'joker': UI.modal = { type: 'joker' }; render(); break;
+      case 'recall': act('recall', {}, t('tRecall'), () => { if (G.phase === 'over') UI.modal = null; }); break;
+      case 'wild': act('wild', {}, t('tWild'), () => { UI.modal = null; }); break;
+      case 'm-purchase': UI.modal = { type: 'purchase', oi: G.n === 2 ? (G.turn + 1) % 2 : null, r: null, s: null }; render(); break;
+      case 'm-disrupt': UI.modal = { type: 'disrupt', oi: null }; render(); break;
+      case 'm-pivot': UI.modal = { type: 'pivot', s: null }; render(); break;
+      case 'm-raid': UI.modal = { type: 'raid', oi: G.n === 2 ? (G.turn + 1) % 2 : null }; render(); break;
+      case 'pick-opp': m.oi = +d.i; render(); break;
+      case 'pick-rank': m.r = +d.r; render(); break;
+      case 'pick-suit': m.s = d.s; render(); break;
+      case 'do-purchase': act('purchase', { oi: m.oi, r: m.r, s: m.s }, null, () => { UI.modal = { type: 'joker' }; }); break;
+      case 'do-disrupt': act('disrupt', { oi: m.oi }, null, () => { UI.modal = { type: 'joker' }; }); break;
+      case 'do-pivot': act('pivot', { s: m.s }, t('tPivot'), () => { UI.modal = null; }); break;
+      case 'do-raid': act('raid', { oi: m.oi }, null, () => { UI.modal = { type: 'joker' }; }); break;
+      case 'raiddiscard': act('raiddiscard', { r: +d.r, s: d.s }, null, () => { UI.modal = null; }); break;
+      case 'todiscard': act('todiscard', {}, null, () => { UI.sel = []; }); break;
+      case 'sel': {
+        const k = (+d.r) + d.s, need = G.ti.need;
+        const i = UI.sel.indexOf(k);
+        if (i >= 0) UI.sel.splice(i, 1);
+        else if (need === 1) UI.sel = [k];
+        else if (UI.sel.length < need) UI.sel.push(k);
+        render(); break;
+      }
+      case 'confirm': {
+        const cards = UI.sel.map(k => ({ r: +k.slice(0, -1), s: k.slice(-1) }));
+        act('discard', { cards }, null, () => { UI.sel = []; }); break;
+      }
+      case 'again': if (online()) { netLeave(); break; } G = null; UI.modal = null; UI.hold = false; try { localStorage.removeItem(SAVE); } catch (e2) {} render(); break;
+    }
+  });
+
+  render();
+})();
+
+</script></body></html>
