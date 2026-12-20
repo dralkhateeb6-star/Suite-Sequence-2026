@@ -18,6 +18,9 @@ import sys
 p = sys.argv[1]
 s = open(p, encoding="utf-8").read()
 tag = '<script src="app-intro.js"></script>'
+# Let Android keep the page between the status bar and the navigation bar
+# (otherwise the bottom buttons sit under the phone's back/home buttons).
+s = s.replace(",viewport-fit=cover", "").replace(", viewport-fit=cover", "")
 i = s.lower().find("<body")
 if i >= 0:
     j = s.index(">", i) + 1
