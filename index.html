@@ -1404,7 +1404,8 @@ const ASSETS={"cards": {"1H": "data:image/webp;base64,UklGRnYEAABXRUJQVlA4WAoAAA
     if (window.Peer) return cb(true);
     const s = document.createElement('script');
     s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-    s.onload = () => cb(!!window.Peer); s.onerror = () => cb(false);
+    s.onload = () => cb(!!window.Peer);
+    s.onerror = () => { const z = document.createElement('script'); z.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'; z.onload = () => cb(!!window.Peer); z.onerror = () => cb(false); document.head.appendChild(z); };
     document.head.appendChild(s);
   }
   function netReset() {
